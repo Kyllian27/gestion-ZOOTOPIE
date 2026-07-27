@@ -44,6 +44,15 @@ try {
                     </li>
                     <li class="nav-item dropdown ms-3">
                         <a class="btn btn-success rounded-pill dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="fa-solid fa-map-location-dot"></i> Zone
+                        </a>
+                        <ul class="dropdown-menu shadow">
+                            <li><a class="dropdown-item" href="<?= SITE_URL;?>/zone/liste.php">Liste des zones</a></li>
+                            <li><a class="dropdown-item" href="<?= SITE_URL; ?>/zone/create-update.php">Ajouter une zone</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown ms-3">
+                        <a class="btn btn-success rounded-pill dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                             <i class="fa-solid fa-ghost"></i> Menaces
                         </a>
                         <ul class="dropdown-menu shadow">
@@ -60,23 +69,42 @@ try {
                             <li><a class="dropdown-item" href="<?= SITE_URL; ?>/aliment/create-update.php">Ajouter un aliment</a></li>
                         </ul>
                     </li>
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    <li class="nav-item dropdown ms-3">
+                        <a class="btn btn-success rounded-pill dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                             <i class="fa-solid fa-globe"></i> Géographie
                         </a>
                         <ul class="dropdown-menu shadow">
-                            <li><a class="dropdown-item" href="<?= SITE_URL;?>/geographie/liste.php">Liste des zones géographique</a></li>
-                            <li><a class="dropdown-item" href="<?= SITE_URL; ?>/geographie/create-update.php">Ajouter un zone géographique</a></li>
+                            <li><a class="dropdown-item" href="<?= SITE_URL;?>/geographie/liste.php">Liste des zones géographiques</a></li>
+                            <li><a class="dropdown-item" href="<?= SITE_URL; ?>/geographie/create-update.php">Ajouter une zone géographique</a></li>
                         </ul>
                     </li>
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    <li class="nav-item dropdown ms-3">
+                        <a class="btn btn-success rounded-pill dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                             <i class="fa-solid fa-children"></i> Famille
                         </a>
                         <ul class="dropdown-menu shadow">
                             <li><a class="dropdown-item" href="<?= SITE_URL;?>/famille/liste.php">Liste des familles</a></li>
                             <li><a class="dropdown-item" href="<?= SITE_URL; ?>/famille/create-update.php">Ajouter une famille</a></li>
                         </ul>
+                    </li>
+                    <li class="nav-item dropdown ms-3">
+                        <a class="btn btn-success rounded-pill dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="fa-solid fa-dna"></i> Espèces
+                        </a>
+                        <ul class="dropdown-menu shadow">
+                            <li><a class="dropdown-item" href="<?= SITE_URL;?>/espece/liste.php">Liste des espèces</a></li>
+                            <li><a class="dropdown-item" href="<?= SITE_URL; ?>/espece/create-update.php">Ajouter une espèce</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown ms-3">
+                        <a class="btn btn-success rounded-pill dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="fa-solid fa-paw"></i> Animal
+                        </a>
+                        <ul class="dropdown-menu shadow">
+                            <li><a class="dropdown-item" href="<?= SITE_URL;?>/animal/liste.php">Liste des animaux</a></li>
+                            <li><a class="dropdown-item" href="<?= SITE_URL; ?>/animal/create-update.php">Ajouter un animal</a></li>
+                        </ul>
+                    </li>
                 </ul>
             </div>
         </div>

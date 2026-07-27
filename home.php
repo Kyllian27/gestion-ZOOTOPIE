@@ -38,6 +38,15 @@ require_once("config.inc.php");
                     </li>
                     <li class="nav-item dropdown ms-3">
                         <a class="btn btn-success rounded-pill dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="fa-solid fa-map-location-dot"></i> Zone
+                        </a>
+                        <ul class="dropdown-menu shadow">
+                            <li><a class="dropdown-item" href="<?= SITE_URL;?>/zone/liste.php">Liste des zones</a></li>
+                            <li><a class="dropdown-item" href="<?= SITE_URL; ?>/zone/create-update.php">Ajouter une zone</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown ms-3">
+                        <a class="btn btn-success rounded-pill dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                             <i class="fa-solid fa-ghost"></i> Menaces
                         </a>
                         <ul class="dropdown-menu shadow">
@@ -52,6 +61,33 @@ require_once("config.inc.php");
                         <ul class="dropdown-menu shadow">
                             <li><a class="dropdown-item" href="<?= SITE_URL;?>/aliment/liste.php">Liste des aliments</a></li>
                             <li><a class="dropdown-item" href="<?= SITE_URL; ?>/aliment/create-update.php">Ajouter un aliment</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown ms-3">
+                        <a class="btn btn-success rounded-pill dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="fa-solid fa-globe"></i> Géographie
+                        </a>
+                        <ul class="dropdown-menu shadow">
+                            <li><a class="dropdown-item" href="<?= SITE_URL;?>/geographie/liste.php">Liste des géographies</a></li>
+                            <li><a class="dropdown-item" href="<?= SITE_URL; ?>/geographie/create-update.php">Ajouter une géographie</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown ms-3">
+                        <a class="btn btn-success rounded-pill dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="fa-solid fa-children"></i> Famille
+                        </a>
+                        <ul class="dropdown-menu shadow">
+                            <li><a class="dropdown-item" href="<?= SITE_URL;?>/famille/liste.php">Liste des familles</a></li>
+                            <li><a class="dropdown-item" href="<?= SITE_URL; ?>/famille/create-update.php">Ajouter une famille</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown ms-3">
+                        <a class="btn btn-success rounded-pill dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="fa-solid fa-paw"></i> Animal
+                        </a>
+                        <ul class="dropdown-menu shadow">
+                            <li><a class="dropdown-item" href="<?= SITE_URL;?>/animal/liste.php">Liste des animaux</a></li>
+                            <li><a class="dropdown-item" href="<?= SITE_URL; ?>/animal/create-update.php">Ajouter un animal</a></li>
                         </ul>
                     </li>
                 </ul>
@@ -82,6 +118,16 @@ require_once("config.inc.php");
         <div class="col-md-4">
             <div class="card h-100 shadow-sm border-0">
                 <div class="card-body p-4">
+                    <div class="text-success mb-3"><i class="fa-solid fa-map-location-dot fa-3x"></i></div>
+                    <h5 class="card-title fw-bold">Gestion des Zones</h5>
+                    <p class="card-text text-muted">Supervisez les différentes zones du parc et leurs responsables.</p>
+                    <a href="<?= SITE_URL;?>/zone/liste.php" class="btn btn-outline-success rounded-pill">Voir les zones</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm border-0">
+                <div class="card-body p-4">
                     <div class="text-success mb-3"><i class="fa-solid fa-triangle-exclamation fa-3x"></i></div>
                     <h5 class="card-title fw-bold">Suivi des Menaces</h5>
                     <p class="card-text text-muted">Contrôlez les incidents, les enclos à risques et la sécurité du parc.</p>
@@ -99,14 +145,44 @@ require_once("config.inc.php");
                 </div>
             </div>
         </div>
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm border-0">
+                <div class="card-body p-4">
+                    <div class="text-success mb-3"><i class="fa-solid fa-globe fa-3x"></i></div>
+                    <h5 class="card-title fw-bold">Zones Géographiques</h5>
+                    <p class="card-text text-muted">Configurez et organisez la sectorisation des enclos du parc.</p>
+                    <a href="<?= SITE_URL;?>/geographie/liste.php" class="btn btn-outline-success rounded-pill">Voir la géographie</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm border-0">
+                <div class="card-body p-4">
+                    <div class="text-success mb-3"><i class="fa-solid fa-children fa-3x"></i></div>
+                    <h5 class="card-title fw-bold">Classification Familles</h5>
+                    <p class="card-text text-muted">Regroupez et structurez les différentes familles d'espèces logées.</p>
+                    <a href="<?= SITE_URL;?>/famille/liste.php" class="btn btn-outline-success rounded-pill">Gérer les familles</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mx-auto">
+            <div class="card h-100 shadow-sm border-0">
+                <div class="card-body p-4">
+                    <div class="text-success mb-3"><i class="fa-solid fa-dog fa-3x"></i></div>
+                    <h5 class="card-title fw-bold">Registre des Animaux</h5>
+                    <p class="card-text text-muted">Consultez l'état général, le sexe et le suivi de chaque pensionnaire.</p>
+                    <a href="<?= SITE_URL;?>/animal/liste.php" class="btn btn-outline-success rounded-pill">Ouvrir le registre</a>
+                </div>
+            </div>
+        </div>
     </div>
 </main>
 
 <?php
-try{
+try {
     $db = new PDO("mysql:host=" . DB_HOST . ";dbname=" . DB_NAME . ";charset=utf8", DB_USERNAME, DB_PASSWORD);
     $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-} catch(PDOException $e){
+} catch(PDOException $e) {
     echo $e->getMessage();
 }
 ?>
