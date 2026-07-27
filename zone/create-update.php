@@ -12,12 +12,13 @@ try {
 
 $id_zone = $_GET['id'] ?? null;
 $errors = [];
+$animaux_dans_zone = [];
 
 $zone = [
-    'id_zone' => '',
-    'code_zone' => '',
-    'libelle_zone' => '',
-    'id_employe' => ''
+        'id_zone' => '',
+        'code_zone' => '',
+        'libelle_zone' => '',
+        'id_employe' => ''
 ];
 
 if ($id_zone) {
@@ -27,6 +28,11 @@ if ($id_zone) {
 
     if ($existingZone) {
         $zone = $existingZone;
+
+
+        $stmt_animaux = $db->prepare("SELECT id_animal, nom_animal, sexe_animal FROM animal WHERE id_zone = ?");
+        $stmt_animaux->execute([$id_zone]);
+        $animaux_dans_zone = $stmt_animaux->fetchAll(PDO::FETCH_ASSOC);
     } else {
         header('Location: liste.php');
         exit;
@@ -145,7 +151,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         </a>
                         <ul class="dropdown-menu shadow">
                             <li><a class="dropdown-item" href="<?= SITE_URL;?>/animal/liste.php">Liste des animaux</a></li>
-                            <li><a class="dropdown-item" href="<?= SITE_URL; ?>/animal/create-update.php">Ajouter un animal</a></li>
+                            <li><a class="dropdown-item" href="<?= SITE_URL; ?>/result.php">Ajouter un animal</a></li>
                         </ul>
                     </li>
                 </ul>
@@ -154,7 +160,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     </nav>
 </header>
 
-<main class="container mt-5">
+<main class="container mt-5 mb-5">
     <h2 class="mb-4"><?= $id_zone ? 'Modifier' : 'Ajouter' ?> une Zone</h2>
 
     <?php if (!empty($errors)): ?>
@@ -167,7 +173,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         </div>
     <?php endif; ?>
 
-    <form action="" method="post" class="card p-4 shadow-sm">
+    <form action="" method="post" class="card p-4 shadow-sm mb-5">
         <div class="mb-3">
             <label for="code_zone" class="form-label">Code Zone :</label>
             <input type="text" class="form-control" id="code_zone" name="code_zone" value="<?= htmlspecialchars($zone['code_zone']) ?>" required>
@@ -188,6 +194,41 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <a href="liste.php" class="btn btn-secondary ms-2">Annuler</a>
         </div>
     </form>
+
+
+    <?php if ($id_zone): ?>
+        <div class="card p-4 shadow-sm">
+            <h3 class="text-success mb-3"><i class="fa-solid fa-paw"></i> Animaux dans cette zone (<?= count($animaux_dans_zone) ?>)</h3>
+            <?php if (!empty($animaux_dans_zone)): ?>
+                <table class="table table-striped table-hover align-middle">
+                    <thead class="table-success">
+                    <tr>
+                        <th>ID</th>
+                        <th>Nom de l'animal</th>
+                        <th>Sexe</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <?php foreach ($animaux_dans_zone as $animal): ?>
+                        <tr>
+                            <td><?= htmlspecialchars($animal['id_animal']) ?></td>
+                            <td class="fw-bold"><?= htmlspecialchars($animal['nom_animal']) ?></td>
+                            <td><?= htmlspecialchars($animal['sexe_animal'] ?? 'Non spécifié') ?></td>
+                            <td class="text-end">
+                                <a href="<?= SITE_URL; ?>/result.php" class="btn btn-sm btn-outline-success">
+                                    <i class="fa-solid fa-pen"></i> Gérer
+                                </a>
+                            </td>
+                        </tr>
+                    <?php endforeach; ?>
+                    </tbody>
+                </table>
+            <?php else: ?>
+                <p class="text-muted mb-0">Aucun animal n'est actuellement affecté à cette zone.</p>
+            <?php endif; ?>
+        </div>
+    <?php endif; ?>
 </main>
 
 </body>
