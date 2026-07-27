@@ -43,7 +43,6 @@ require_once("../header.php");
                             $stmt = $db->query($sql);
                             $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
                             foreach($rows as $animal) :
-                                // Gestion dynamique de la couleur du badge Sexe
                                 $sexe = strtoupper($animal['sexe_animal'] ?? '');
                                 if ($sexe === 'M' || $sexe === 'MÂLE' || $sexe === 'MALE') {
                                     $badgeColor = 'bg-primary-subtle text-primary border-primary-subtle';
