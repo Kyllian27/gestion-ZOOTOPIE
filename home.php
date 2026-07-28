@@ -69,7 +69,7 @@ try {
                     </div>
                 </div>
             </div>
-            <div class="col-md-4">
+            <div class="col-md-4"
                 <div class="card h-100 shadow-sm border-0 bg-white">
                     <div class="card-body p-4">
                         <div class="text-success mb-3"><i class="fa-solid fa-children fa-2x"></i></div>
