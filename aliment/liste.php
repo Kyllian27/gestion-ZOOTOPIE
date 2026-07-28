@@ -46,6 +46,14 @@ require_once("../header.php");
                                     </span>
                                     </td>
                                     <td class="text-end pe-3">
+                                        <!-- Bouton Substituer ajouté ici -->
+                                        <form action="<?= SITE_URL; ?>/substitue/create-update.php" method="POST" class="d-inline">
+                                            <input type="hidden" name="id" value="<?= $aliment['id_aliment']; ?>">
+                                            <button type="submit" class="btn btn-sm btn-outline-success rounded-circle me-1" title="Substituer">
+                                                <i class="fa-solid fa-arrows-rotate fa-xs"></i>
+                                            </button>
+                                        </form>
+
                                         <form action="<?= SITE_URL; ?>/aliment/create-update.php" method="POST" class="d-inline">
                                             <input type="hidden" name="id" value="<?= $aliment['id_aliment']; ?>">
                                             <button type="submit" class="btn btn-sm btn-outline-primary rounded-circle me-1" title="Modifier">
